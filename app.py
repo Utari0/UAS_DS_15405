@@ -90,7 +90,7 @@ section[data-testid="stSidebar"],
 .chip {
     display: inline-flex; align-items: center; gap: 0.45rem;
     background: #ffffff; border: 1px solid #eee3d6; border-radius: 999px;
-    padding: 0.5rem 1rem; font-size: 0.86rem; font-weight: 600; color: #3a3733;
+    padding: 0.5rem 1rem; font-size: 0.86rem; font-weight: 600; color: #3a3733 !important;
 }
 .chip.dark { background: #1c1b1a; color: #ffffff !important; border-color: #1c1b1a; }
 
