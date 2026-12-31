@@ -35,13 +35,14 @@ st.set_page_config(
     page_title="Prediksi Pindah Kerja",
     page_icon="💼",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+:root { color-scheme: light; }
 html, body, [class*="css"] {
     font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
     color: #1c1b1a;
@@ -68,37 +69,9 @@ header[data-testid="stHeader"] { background: transparent; }
     box-shadow: 0 24px 60px rgba(46, 84, 62, 0.16);
 }
 
-/* Sidebar ikon ramping */
-section[data-testid="stSidebar"] {
-    background: #f6ede3;
-    min-width: 104px !important;
-    max-width: 104px !important;
-    border-right: none;
-}
-section[data-testid="stSidebar"] > div { padding-top: 1.4rem; }
-[data-testid="stSidebarCollapseButton"] { display: none; }
-
-.nav-logo {
-    width: 52px; height: 52px; margin: 0 auto 1.6rem auto;
-    background: #1c1b1a; color: #fff; border-radius: 18px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.35rem;
-}
-.nav-icon {
-    width: 52px; height: 52px; margin: 0 auto 0.9rem auto;
-    background: #ffffff; color: #3a3733; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.15rem;
-    box-shadow: 0 4px 14px rgba(60, 50, 40, 0.06);
-}
-.nav-icon.active { background: #1c1b1a; color: #ffffff; }
-.nav-avatar {
-    width: 52px; height: 52px; margin: 2.2rem auto 0 auto;
-    background: linear-gradient(135deg, #f3c6d3, #cdbcf2);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; color: #5b4a68;
-}
+/* Sidebar dihilangkan */
+section[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] { display: none !important; }
 
 /* Tipografi hero */
 .eyebrow {
@@ -107,7 +80,7 @@ section[data-testid="stSidebar"] > div { padding-top: 1.4rem; }
 }
 .hero-title {
     font-size: 3.4rem; line-height: 1.06; font-weight: 800;
-    letter-spacing: -0.02em; color: #171512; margin: 0 0 1rem 0;
+    letter-spacing: -0.02em; color: #2e6f5e !important; margin: 0 0 1rem 0;
 }
 .hero-sub {
     font-size: 1.02rem; line-height: 1.65; color: #6f675c;
@@ -119,7 +92,7 @@ section[data-testid="stSidebar"] > div { padding-top: 1.4rem; }
     background: #ffffff; border: 1px solid #eee3d6; border-radius: 999px;
     padding: 0.5rem 1rem; font-size: 0.86rem; font-weight: 600; color: #3a3733;
 }
-.chip.dark { background: #1c1b1a; color: #ffffff; border-color: #1c1b1a; }
+.chip.dark { background: #1c1b1a; color: #ffffff !important; border-color: #1c1b1a; }
 
 /* Panel kanan (profil / ringkasan model) */
 .side-panel {
@@ -142,13 +115,16 @@ section[data-testid="stSidebar"] > div { padding-top: 1.4rem; }
 .stat-pill {
     background: #ffffff; border-radius: 999px; padding: 0.65rem 1.1rem;
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.9rem; font-weight: 600; margin-bottom: 0.9rem;
+    font-size: 0.9rem; font-weight: 600; margin-bottom: 0.9rem; color: #3a3733 !important;
 }
 .activity-card { background: #ffffff; border-radius: 20px; padding: 1.1rem 1.2rem; }
 .activity-card .label { font-size: 0.8rem; color: #8a7f72; font-weight: 600; }
 .activity-card .value { font-size: 1.5rem; font-weight: 800; color: #211e1a; }
 .bars { display: flex; align-items: flex-end; gap: 7px; height: 74px; margin-top: 0.8rem; }
 .bar { flex: 1; border-radius: 8px 8px 4px 4px; }
+
+.stMarkdown p, .stMarkdown li, .stMarkdown span { color: inherit; }
+.hero-sub, .section-sub { color: #6f675c !important; }
 
 /* Kartu kategori pastel */
 .cat-card { border-radius: 24px; padding: 1.35rem 1.4rem; min-height: 148px; }
@@ -166,7 +142,7 @@ section[data-testid="stSidebar"] > div { padding-top: 1.4rem; }
 
 .section-title {
     font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em;
-    color: #171512; margin: 2.2rem 0 0.3rem 0;
+    color: #2e6f5e !important; margin: 2.2rem 0 0.3rem 0;
 }
 .section-sub { color: #8a7f72; font-size: 0.94rem; margin-bottom: 1.1rem; }
 .group-title {
@@ -196,7 +172,7 @@ div[data-baseweb="input"]:focus-within {
 .stTextInput label, .stNumberInput label {
     font-size: 0.86rem !important; font-weight: 600 !important; color: #4a443c !important;
 }
-input { font-family: 'Inter', sans-serif !important; }
+input { font-family: 'Inter', sans-serif !important; color: #1c1b1a !important; }
 
 /* Tombol prediksi: pil hitam */
 div[data-testid="stFormSubmitButton"] button {
@@ -261,24 +237,6 @@ except Exception as e:
     model = None
     model_ready = False
     load_error = e
-
-
-# =====================================
-# 4. SIDEBAR IKON
-# =====================================
-
-with st.sidebar:
-    st.markdown(
-        """
-        <div class="nav-logo">💼</div>
-        <div class="nav-icon active">⌂</div>
-        <div class="nav-icon">▦</div>
-        <div class="nav-icon">◉</div>
-        <div class="nav-icon">⚙</div>
-        <div class="nav-avatar">DS</div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 
 # =====================================
