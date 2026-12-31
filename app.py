@@ -481,16 +481,13 @@ if tombol_prediksi:
                 label = labels.get(kelas, f"Kelas {kelas}")
                 persen = float(prob) * 100
                 rows.append(
-                    f"""
-                    <div class="prob-row">
-                        <div class="prob-head">
-                            <span>{label}</span><span>{persen:.1f}%</span>
-                        </div>
-                        <div class="prob-track">
-                            <div class="prob-fill" style="width:{persen:.1f}%"></div>
-                        </div>
-                    </div>
-                    """
+                    '<div class="prob-row">'
+                    '<div class="prob-head">'
+                    f"<span>{label}</span><span>{persen:.1f}%</span>"
+                    "</div>"
+                    '<div class="prob-track">'
+                    f'<div class="prob-fill" style="width:{persen:.1f}%"></div>'
+                    "</div></div>"
                 )
             prob_html = "".join(rows)
 
@@ -500,7 +497,7 @@ if tombol_prediksi:
                 <span class="tag">Hasil prediksi</span>
                 <h3>{headline}</h3>
                 <p>{description}</p>
-                {prob_html}
+{prob_html}
             </div>
             """,
             unsafe_allow_html=True,
